@@ -53,7 +53,10 @@ class Fastmark < Formula
     system "cargo", "fetch", "--locked"
     ENV["CARGO_NET_OFFLINE"] = "true"
     ENV["JOBS"] = ENV.make_jobs.to_s
-    system "make", "macos"
+    # The build environment does not expose the brew command used by the standalone Makefile.
+    inreplace "scripts/build-macos-deps.sh", "$(brew --prefix)", HOMEBREW_PREFIX.to_s
+    system "make", "macos", "QT_PREFIX=#{formula_opt_prefix("qtbase")}",
+                            "QT_SVG_PREFIX=#{formula_opt_prefix("qtsvg")}"
     prefix.install "dist/macos/Fastmark.app"
     bin.install_symlink prefix/"Fastmark.app/Contents/MacOS/fastmark"
   end
