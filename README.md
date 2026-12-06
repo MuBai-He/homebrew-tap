@@ -18,7 +18,12 @@ fastmark notes.md
 open "$(brew --prefix fastmark)/Fastmark.app"
 ```
 
-Homebrew 管理应用包和命令行入口。可以在 Finder 中为应用创建替身，放进「应用程序」。
+Homebrew 管理应用包和命令行入口。如果想从 Finder 的「应用程序」启动，可在当前用户的应用目录创建一个随 Homebrew 升级的链接：
+
+```sh
+mkdir -p "$HOME/Applications"
+ln -s "$(brew --prefix fastmark)/Fastmark.app" "$HOME/Applications/"
+```
 
 ## 更新与卸载
 
@@ -27,3 +32,5 @@ brew update
 brew upgrade fastmark
 brew uninstall fastmark
 ```
+
+如果创建了 Finder 链接，卸载后也可以在 Finder 中移除该链接。
