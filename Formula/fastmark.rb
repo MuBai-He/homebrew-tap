@@ -5,7 +5,7 @@ class Fastmark < Formula
   version "0.1.0-preview.1"
   sha256 "a66732f5c1fe689b52833463e18fcc33431ec5313971bd6c827a005793d94471"
   license "MIT"
-  revision 1
+  revision 2
 
   depends_on "cmake" => :build
   depends_on "extra-cmake-modules" => :build
@@ -59,7 +59,8 @@ class Fastmark < Formula
     system "make", "macos", "QT_PREFIX=#{formula_opt_prefix("qtbase")}",
                             "QT_SVG_PREFIX=#{formula_opt_prefix("qtsvg")}"
     prefix.install "dist/macos/Fastmark.app"
-    bin.install_symlink prefix/"Fastmark.app/Contents/MacOS/fastmark"
+    # Launch from inside the bundle so Qt can discover its Cocoa platform plugin.
+    bin.write_exec_script prefix/"Fastmark.app/Contents/MacOS/fastmark"
   end
 
   # Homebrew relocates the Mach-O files after make signs the bundle.
